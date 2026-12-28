@@ -19,24 +19,30 @@
 
 :root{
   color-scheme:dark;
-  /* colour: one green family, always dark */
-  --sage:#789575;
-  --bg:#0f1811;
-  --surface:#18241a;
-  --surface-line:#30422f;
-  --rule:color-mix(in srgb,var(--sage) 55%,transparent); /* lines that structure text */
-  --text:#e5e8ce;
-  --text-soft:#bac5ab;
-  --accent:#a8c29f;
-  --field-line:#7d9177;
-  --button:#dfe4c6;
-  --button-hover:#f3f5e6;
-  --button-text:#16210f;
-  --flood:#263b2a;
-  --flood-text:#e9ecd6;
-  --footer:#1a2a1d;
-  --error:#f3b9a4;
-  --focus:#dfe4c6;
+  /* colour: Direction A - Botanical Atelier */
+  --sage:#b5cf9e;
+  --sage-1:#8fae7e;
+  --sage-2:#b5cf9e;
+  --sage-3:#cfe0bd;
+  --bg:#101b16;
+  --surface:#1b2a21;
+  --surface-line:#2c4031;
+  --rule:color-mix(in srgb,var(--sage-2) 40%,transparent); /* lines that structure text */
+  --text:#efe9d8;
+  --text-soft:#b8bfae;
+  --accent:#b5cf9e;
+  --field-line:#8fae7e;
+  --button:#f2ecd9;
+  --button-hover:#f9f4e2;
+  --button-text:#1b2317;
+  --amber:#e2b26a;
+  --clay:#c98a5a;
+  --bg-alt:#16241c;
+  --flood:#223a26;
+  --flood-text:#efe9d8;
+  --footer:#16211a;
+  --error:#f0a88f;
+  --focus: var(--amber); /* amber ring; --clay staged for work-section warmth (Task 5) */
   /* type */
   --display:"Fraunces MFY","Fraunces Fallback",Georgia,serif;
   --sans:"Outfit MFY",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -87,7 +93,7 @@ main:focus,.form-status:focus{outline:none}
 .sprite{position:absolute;width:0;height:0}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;user-select:none}
 
-html:not([data-scene]) body,[data-scene=static] body{background:radial-gradient(60rem 40rem at 90% 0,color-mix(in srgb,var(--surface) 90%,transparent),transparent 70%),radial-gradient(50rem 50rem at 0 45%,color-mix(in srgb,var(--sage) 18%,transparent),transparent 70%)}
+html:not([data-scene]) body,[data-scene=static] body{background:radial-gradient(60rem 40rem at 90% 0,color-mix(in srgb,var(--bg-alt) 90%,transparent),transparent 70%),radial-gradient(50rem 50rem at 0 45%,color-mix(in srgb,var(--sage) 18%,transparent),transparent 70%)}
 
 /* ---------- 3 Shared parts ---------- */
 /* One grid for the whole page: 12 columns. Leading text takes columns 1 to 5, the second voice columns 8 to 12,
@@ -234,7 +240,7 @@ html:not([data-scene]) .menu-button{display:none}
 .manifesto .kicker,.manifesto-foot{grid-column:1/-1}
 .manifesto-text{grid-column:8/-1;display:grid;gap:var(--s2);justify-items:start}
 .manifesto-text .button{margin-top:var(--s2)}
-.manifesto-foot{color:var(--button-hover);margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;font:italic 480 1.25rem/1.4 var(--display)}
+.manifesto-foot{color:var(--flood-text);margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;font:italic 480 1.25rem/1.4 var(--display)}
 .manifesto :focus-visible{outline-color:currentColor}
 
 /* ---------- 11 Process ---------- */
@@ -293,7 +299,7 @@ html:not([data-scene]) .menu-button{display:none}
 .footer-mark:hover{filter:brightness(1.12)}
 /* Sage letters with one soft light on them. js/wordmark.js splits the word, brings the letters up one after
    another and moves the light with the scroll; without it the word simply stands there, lit in the middle. */
-.mark,.mark-letter{color:transparent;background:linear-gradient(100deg,#8dab86 12%,var(--accent) 32%,var(--text) 50%,var(--accent) 68%,#8dab86 88%) no-repeat;-webkit-background-clip:text;background-clip:text}
+.mark,.mark-letter{color:transparent;background:linear-gradient(100deg,var(--sage-1) 12%,var(--accent) 32%,var(--text) 50%,var(--accent) 68%,var(--sage-1) 88%) no-repeat;-webkit-background-clip:text;background-clip:text}
 .mark{display:inline-block}
 .mark.is-split{background:none;transform:translateY(calc((1 - var(--settle,1))*14%)) scale(calc(.94 + .06*var(--settle,1)));transform-origin:50% 100%}
 .mark-letter{display:inline-block;padding-inline:.1em;margin-inline:-.1em;background-size:calc(var(--w)*2) 100%;background-position:calc(var(--light,0px) - var(--w) - var(--x)) 0;transition:opacity .9s var(--ease) calc(var(--i)*55ms),transform 1.3s var(--ease) calc(var(--i)*55ms)}
@@ -327,7 +333,7 @@ html:not([data-scene]) .closing,[data-scene=static] .closing{min-height:0}
 .is-revealed{opacity:1;transform:none;transition:opacity var(--slow) var(--ease) var(--wait,0s),transform var(--slow) var(--ease) var(--wait,0s)}
 @keyframes sprout{from{transform:scale(.55) rotate(-12deg)}to{transform:scale(1.15) rotate(8deg)}}
 @keyframes appear{from{opacity:0}}
-.debug{position:fixed;z-index:70;left:.75rem;bottom:.75rem;margin:0;padding:.75rem 1rem;border-radius:var(--r-small);background:#0f1811;color:#e5e8ce;font:.8125rem/1.5 ui-monospace,Consolas,monospace;white-space:pre;pointer-events:none}
+.debug{position:fixed;z-index:70;left:.75rem;bottom:.75rem;margin:0;padding:.75rem 1rem;border-radius:var(--r-small);background:#101b16;color:#efe9d8;font:.8125rem/1.5 ui-monospace,Consolas,monospace;white-space:pre;pointer-events:none}
 
 /* ---------- Narrower screens ---------- */
 @media (min-width:60.01rem){
@@ -456,24 +462,6 @@ a:where(:not(.button)):focus-visible { outline: 2px solid var(--focus); outline-
 
 /* ---------- minimaluxe colour palette ----------
    warm‑dark contrast, one sage family */
-:root{
-  --sage-1:#6b8c72;
-  --sage-2:#789575;
-  --sage-3:#8aa890;
-  --bg:#0d1210;
-  --surface:#141c17;
-  --surface-line:#1e2824;
-  --rule:color-mix(in srgb,var(--sage-2) 40%,transparent);
-  --text:#e8e8e4;
-  --text-soft:#aab7b0;
-  --accent:#a8c29f;
-  --button:#2a3028;
-  --button-hover:#3a403a;
-  --button-text:#f5f0eb;
-  --error:#e06c5c;
-  --focus:#dfe4c6;
-}
-
 /* ---------- hand‑drawn text-shadow layer ----------
    a subtle ink‑trap shadow that gives type a hand‑drawn feel */
 --text-shadow:0 1px 0 var(--sage-1), 
